@@ -1,0 +1,630 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cafe Inclusivo - Orientador</title>
+  <style>
+    :root {
+      --bg: #0f0f10;
+      --panel: #17181a;
+      --ink: #f4f4f5;
+      --muted: #c7c7cc;
+      --line: #34363a;
+      --accent: #60a5fa;
+      --accent-2: #14b8a6;
+      --danger: #f87171;
+      --radius: 18px;
+      --shadow: 0 10px 24px rgba(54, 40, 22, 0.08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 10%, #1b1c1f 0, transparent 40%),
+        radial-gradient(circle at 88% 14%, #151b2a 0, transparent 42%),
+        var(--bg);
+      line-height: 1.4;
+    }
+    .app { max-width: 1220px; margin: 0 auto; padding: 16px; display: grid; gap: 16px; }
+    .hero, .card {
+      background: var(--panel);
+      border: 2px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .hero { padding: 16px; display: grid; gap: 10px; }
+    h1, h2, h3 { margin: 0; line-height: 1.15; }
+    p { margin: 0; }
+    .muted { color: var(--muted); }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      min-height: 46px; border-radius: 14px; border: 2px solid var(--ink);
+      background: #fff; color: var(--ink); font-size: 0.98rem; font-weight: 800;
+      padding: 10px 14px; cursor: pointer;
+    }
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn.secondary { background: var(--accent-2); border-color: var(--accent-2); color: #fff; }
+    .btn.warn { border-color: var(--danger); color: var(--danger); background: #fff4f4; }
+    .btn.small { min-height: 38px; padding: 8px 10px; font-size: 0.92rem; }
+    .btn:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+      outline: 3px solid #0ea5e9; outline-offset: 2px;
+    }
+    .lock-box {
+      display: grid; gap: 12px; border: 2px dashed var(--line);
+      background: #17181b; border-radius: 14px; padding: 12px;
+    }
+    .lock-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    input[type="password"], input[type="text"], input[type="time"], select, textarea {
+      width: 100%; min-height: 42px; border: 2px solid var(--line);
+      border-radius: 12px; padding: 8px 10px; font: inherit; background: #101114; color: var(--ink);
+    }
+    textarea { min-height: 70px; resize: vertical; }
+    .grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; }
+    .card { grid-column: span 12; padding: 14px; display: grid; gap: 12px; }
+    .section-title { display: flex; gap: 10px; align-items: center; }
+    .web-picto {
+      width: 46px; height: 46px; border-radius: 12px; border: 2px solid var(--ink);
+      background: #fff; display: grid; place-items: center; padding: 6px; flex-shrink: 0;
+    }
+    .web-picto img { width: 28px; height: 28px; object-fit: contain; }
+    .editor-list { display: grid; gap: 12px; }
+    .editor-item {
+      border: 2px solid #eadfce; border-radius: 14px; background: #fff;
+      padding: 10px; display: grid; gap: 8px;
+    }
+    .row { display: grid; gap: 8px; }
+    .row.cols-2 { grid-template-columns: 1fr; }
+    .row.cols-3 { grid-template-columns: 1fr; }
+    .row.cols-4 { grid-template-columns: 1fr; }
+    .field label { display: block; font-weight: 700; margin-bottom: 4px; }
+    .mini-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .badge {
+      display: inline-block; border-radius: 999px; border: 2px solid var(--line);
+      padding: 4px 8px; font-weight: 700; background: #fafafa;
+    }
+    .hint { color: var(--muted); font-size: 0.95rem; }
+    .hidden { display: none !important; }
+    .footer-note { text-align: center; color: var(--muted); font-size: 0.95rem; }
+    @media (min-width: 760px) {
+      .span-6 { grid-column: span 6; }
+      .row.cols-2 { grid-template-columns: repeat(2, 1fr); }
+      .row.cols-3 { grid-template-columns: 1.4fr 1fr 1fr; }
+      .row.cols-4 { grid-template-columns: 1.3fr 1.2fr 0.7fr 0.7fr; }
+    }
+    .btn { background: #202227; border-color: #4b4e55; color: var(--ink); }
+    .btn.primary { color: #081018; }
+    .btn.secondary { color: #07110f; }
+    .web-picto { background: #101114; border-color: #4b4e55; }
+    .editor-item { background: #1a1b1f; border-color: #34363a; }
+    .hint code { background: #101114; padding: 2px 6px; border-radius: 6px; border: 1px solid #34363a; }
+  </style>
+</head>
+<body>
+  <main class="app" aria-label="Version orientador">
+    <section class="hero">
+      <h1>Cafe Inclusivo - Version orientador</h1>
+      <p class="muted">Solo la persona a cargo edita nombres, tareas, pedidos y avisos. Los chicos usan la otra version (solo lectura).</p>
+      <div class="toolbar">
+        <a class="btn small" href="./cafe-inclusivo.html">Abrir version empleados</a>
+        <button class="btn secondary small" type="button" id="saveAllTop">Guardar cambios</button>
+        <button class="btn warn small" type="button" id="resetDataTop">Restaurar ejemplo</button>
+      </div>
+      <div class="lock-box" aria-label="Control de acceso simple">
+        <strong>Bloqueo simple para edicion</strong>
+        <p class="hint">Esto es un bloqueo basico del navegador (no es seguridad avanzada).</p>
+        <div class="lock-row">
+          <label for="pinInput"><strong>PIN</strong></label>
+          <input id="pinInput" type="password" inputmode="numeric" placeholder="Ingresar PIN">
+          <button class="btn primary" type="button" id="unlockBtn">Entrar a editar</button>
+          <button class="btn small hidden" type="button" id="lockBtn">Bloquear</button>
+        </div>
+        <p id="lockStatus" class="hint" role="status" aria-live="polite">Editor bloqueado.</p>
+        <div id="pinChangeBox" class="hidden" style="display:grid;gap:10px;border-top:2px solid #eadfce;padding-top:10px;">
+          <strong>Cambiar PIN del orientador</strong>
+          <div class="row cols-3">
+            <div class="field"><label for="currentPin">PIN actual</label><input id="currentPin" type="password" inputmode="numeric" placeholder="PIN actual"></div>
+            <div class="field"><label for="newPin">PIN nuevo</label><input id="newPin" type="password" inputmode="numeric" placeholder="Nuevo PIN"></div>
+            <div class="field"><label for="newPin2">Repetir PIN</label><input id="newPin2" type="password" inputmode="numeric" placeholder="Repetir PIN"></div>
+          </div>
+          <div class="mini-actions">
+            <button class="btn small" type="button" id="savePinBtn">Guardar PIN</button>
+          </div>
+          <p class="hint">Usar un PIN corto que recuerde la persona a cargo.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="editorArea" class="grid hidden" aria-label="Edicion de datos">
+      <article class="card span-6">
+        <div class="section-title">
+          <div>
+            <h2>Turnos (nombres y horarios)</h2>
+            <p class="hint">Editar nombres, rol y horarios de entrada/salida.</p>
+          </div>
+        </div>
+        <div id="staffEditor" class="editor-list"></div>
+        <button class="btn small" type="button" data-add="staff">+ Agregar persona</button>
+      </article>
+
+      <article class="card span-6">
+        <div class="section-title">
+          <div>
+            <h2>Tareas del dia</h2>
+            <p class="hint">Plantillas por dia de la semana. Texto corto, simple y claro.</p>
+          </div>
+        </div>
+        <div class="row cols-2">
+          <div class="field">
+            <label for="tasksTemplateDay">Editar plantilla de</label>
+            <select id="tasksTemplateDay">
+              <option value="mon">Lunes</option>
+              <option value="tue">Martes</option>
+              <option value="wed">Miercoles</option>
+              <option value="thu">Jueves</option>
+              <option value="fri">Viernes</option>
+              <option value="sat">Sabado</option>
+              <option value="sun">Domingo</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Uso</label>
+            <div class="hint" style="padding-top:10px;">La app de empleados carga automaticamente la plantilla del dia.</div>
+          </div>
+        </div>
+        <div id="tasksEditor" class="editor-list"></div>
+        <button class="btn small" type="button" data-add="tasks">+ Agregar tarea</button>
+      </article>
+
+      <article class="card span-6">
+        <div class="section-title">
+          <div>
+            <h2>Pedidos internos</h2>
+            <p class="hint">Actualizar texto y estado.</p>
+          </div>
+        </div>
+        <div id="ordersEditor" class="editor-list"></div>
+        <button class="btn small" type="button" data-add="orders">+ Agregar pedido</button>
+      </article>
+
+      <article class="card span-6">
+        <div class="section-title">
+          <div>
+            <h2>Avisos</h2>
+            <p class="hint">Mensajes importantes para el equipo.</p>
+          </div>
+        </div>
+        <div id="noticesEditor" class="editor-list"></div>
+        <button class="btn small" type="button" data-add="notices">+ Agregar aviso</button>
+      </article>
+    </section>
+
+    <p class="footer-note">Guardar cambios actualiza la version de empleados en este mismo navegador.</p>
+  </main>
+
+  <template id="staffTemplate">
+    <div class="editor-item">
+      <div class="row cols-4">
+        <div class="field"><label>Nombre</label><input data-field="name" type="text" placeholder="Nombre"></div>
+        <div class="field"><label>Rol / area</label><input data-field="role" type="text" placeholder="Caja, salon, cocina"></div>
+        <div class="field"><label>Entrada</label><input data-field="start" type="time"></div>
+        <div class="field"><label>Salida</label><input data-field="end" type="time"></div>
+      </div>
+      <div class="row cols-2">
+        <div class="field">
+          <label>Estado</label>
+          <select data-field="status">
+            <option value="ok">Listo / normal</option>
+            <option value="warn">Atencion / cambio</option>
+            <option value="danger">Importante</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Acciones</label>
+          <div class="mini-actions">
+            <button class="btn small warn" type="button" data-remove>Eliminar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </template>
+
+  <template id="statusItemTemplate">
+    <div class="editor-item">
+      <div class="row cols-2">
+        <div class="field"><label>Titulo</label><input data-field="title" type="text" placeholder="Titulo"></div>
+        <div class="field">
+          <label>Estado</label>
+          <select data-field="status">
+            <option value="ok">Listo</option>
+            <option value="warn">En curso</option>
+            <option value="danger">Atencion</option>
+          </select>
+        </div>
+      </div>
+      <div class="field"><label>Detalle (lectura facil)</label><textarea data-field="detail" placeholder="Frase corta y clara"></textarea></div>
+      <div class="mini-actions"><button class="btn small warn" type="button" data-remove>Eliminar</button></div>
+    </div>
+  </template>
+
+  <template id="noticeTemplate">
+    <div class="editor-item">
+      <div class="field"><label>Titulo</label><input data-field="title" type="text" placeholder="Aviso corto"></div>
+      <div class="field"><label>Detalle</label><textarea data-field="detail" placeholder="Mensaje claro"></textarea></div>
+      <div class="mini-actions"><button class="btn small warn" type="button" data-remove>Eliminar</button></div>
+    </div>
+  </template>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "cafeInclusivoDataV1";
+      const PIN_KEY = "cafeInclusivoPinV1";
+      const DEFAULT_PIN = "1234";
+      const DEFAULT_DATA = {
+        staff: [
+          { name: "Ana", role: "Caja y bienvenida", start: "08:00", end: "14:00", status: "ok" },
+          { name: "David", role: "Cocina fria y apoyo", start: "09:00", end: "15:00", status: "ok" },
+          { name: "Sara", role: "Salon y limpieza", start: "12:00", end: "18:00", status: "warn" }
+        ],
+        tasks: [
+          { title: "Abrir salon", detail: "Encender luces y ordenar mesas.", status: "warn" },
+          { title: "Preparar caja", detail: "Contar cambio y revisar POS.", status: "ok" },
+          { title: "Limpiar mostrador", detail: "Antes de las 11:00 y despues del pico.", status: "danger" }
+        ],
+        orders: [
+          { title: "Mesa 4 - Cafe con leche", detail: "Sin azucar. Responsable: David.", status: "warn" },
+          { title: "Barra - Te + medialuna", detail: "Listo para entregar.", status: "ok" },
+          { title: "Mesa 2 - Jugo y tostado", detail: "Esperando turno de cocina.", status: "danger" }
+        ],
+        notices: [
+          { title: "Proveedor 10:30", detail: "Recibir mercaderia con lista de control." },
+          { title: "Hablar de a una persona", detail: "Ayuda al equipo a trabajar con calma." },
+          { title: "Descanso", detail: "Recordar pausa de 10 minutos por turno." }
+        ]
+      };
+
+      function clone(value) {
+        return JSON.parse(JSON.stringify(value));
+      }
+
+      function getTodayKey() {
+        const now = new Date();
+        const y = now.getFullYear();
+        const m = String(now.getMonth() + 1).padStart(2, "0");
+        const d = String(now.getDate()).padStart(2, "0");
+        return y + "-" + m + "-" + d;
+      }
+
+      function getWeekdayKey() {
+        return ["sun", "mon", "tue", "wed", "thu", "fri", "sat"][new Date().getDay()];
+      }
+
+      function buildDefaultTaskTemplates(tasks) {
+        const baseTasks = Array.isArray(tasks) ? clone(tasks) : clone(DEFAULT_DATA.tasks);
+        return {
+          mon: clone(baseTasks),
+          tue: clone(baseTasks),
+          wed: clone(baseTasks),
+          thu: clone(baseTasks),
+          fri: clone(baseTasks),
+          sat: clone(baseTasks),
+          sun: clone(baseTasks)
+        };
+      }
+
+      function normalizeData(input) {
+        const base = input && typeof input === "object" ? input : {};
+        const defaults = buildDefaultTaskTemplates(base.tasks);
+        const incomingTemplates = base.taskTemplates && typeof base.taskTemplates === "object" ? base.taskTemplates : {};
+        const taskTemplates = {
+          mon: Array.isArray(incomingTemplates.mon) ? incomingTemplates.mon : clone(defaults.mon),
+          tue: Array.isArray(incomingTemplates.tue) ? incomingTemplates.tue : clone(defaults.tue),
+          wed: Array.isArray(incomingTemplates.wed) ? incomingTemplates.wed : clone(defaults.wed),
+          thu: Array.isArray(incomingTemplates.thu) ? incomingTemplates.thu : clone(defaults.thu),
+          fri: Array.isArray(incomingTemplates.fri) ? incomingTemplates.fri : clone(defaults.fri),
+          sat: Array.isArray(incomingTemplates.sat) ? incomingTemplates.sat : clone(defaults.sat),
+          sun: Array.isArray(incomingTemplates.sun) ? incomingTemplates.sun : clone(defaults.sun)
+        };
+        const normalized = {
+          staff: Array.isArray(base.staff) ? base.staff : clone(DEFAULT_DATA.staff),
+          tasks: Array.isArray(base.tasks) ? base.tasks : clone(DEFAULT_DATA.tasks),
+          orders: Array.isArray(base.orders) ? base.orders : clone(DEFAULT_DATA.orders),
+          notices: Array.isArray(base.notices) ? base.notices : clone(DEFAULT_DATA.notices),
+          tasksDate: typeof base.tasksDate === "string" ? base.tasksDate : "",
+          taskTemplates: taskTemplates
+        };
+        const todayKey = getTodayKey();
+        if (normalized.tasksDate !== todayKey) {
+          const todayTemplate = Array.isArray(normalized.taskTemplates[getWeekdayKey()])
+            ? normalized.taskTemplates[getWeekdayKey()]
+            : normalized.tasks;
+          normalized.tasks = clone(todayTemplate).map(function (task) {
+            return {
+              title: task.title || "",
+              detail: task.detail || "",
+              status: task.status === "danger" ? "danger" : "warn"
+            };
+          });
+          normalized.tasksDate = todayKey;
+        }
+        return normalized;
+      }
+
+      let unlocked = false;
+      let state = loadData();
+
+      const editorArea = document.getElementById("editorArea");
+      const lockStatus = document.getElementById("lockStatus");
+      const pinInput = document.getElementById("pinInput");
+      const unlockBtn = document.getElementById("unlockBtn");
+      const lockBtn = document.getElementById("lockBtn");
+      const pinChangeBox = document.getElementById("pinChangeBox");
+      const currentPin = document.getElementById("currentPin");
+      const newPin = document.getElementById("newPin");
+      const newPin2 = document.getElementById("newPin2");
+
+      const staffEditor = document.getElementById("staffEditor");
+      const tasksEditor = document.getElementById("tasksEditor");
+      const ordersEditor = document.getElementById("ordersEditor");
+      const noticesEditor = document.getElementById("noticesEditor");
+      const tasksTemplateDaySelect = document.getElementById("tasksTemplateDay");
+      let selectedTaskDay = getWeekdayKey();
+      tasksTemplateDaySelect.value = selectedTaskDay;
+
+      function getPin() {
+        return localStorage.getItem(PIN_KEY) || DEFAULT_PIN;
+      }
+
+      function loadData() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          const parsed = raw ? JSON.parse(raw) : clone(DEFAULT_DATA);
+          const normalized = normalizeData(parsed);
+          if (JSON.stringify(parsed) !== JSON.stringify(normalized)) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(normalized));
+          }
+          return normalized;
+        } catch (e) {
+          const fallback = normalizeData(clone(DEFAULT_DATA));
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(fallback)); } catch (ignore) {}
+          return fallback;
+        }
+      }
+
+      function saveData() {
+        state.taskTemplates = state.taskTemplates || buildDefaultTaskTemplates(state.tasks);
+        state.taskTemplates[selectedTaskDay] = collectTaskItemsFromEditor();
+        const collected = collectFromEditors();
+        const todayDay = getWeekdayKey();
+        state = normalizeData({
+          staff: collected.staff,
+          tasks: todayDay === selectedTaskDay
+            ? clone(state.taskTemplates[selectedTaskDay])
+            : (Array.isArray(state.tasks) ? clone(state.tasks) : clone(state.taskTemplates[todayDay] || [])),
+          orders: collected.orders,
+          notices: collected.notices,
+          tasksDate: getTodayKey(),
+          taskTemplates: clone(state.taskTemplates)
+        });
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        lockStatus.textContent = "Cambios guardados. La version de empleados ya muestra esta informacion.";
+      }
+
+      function resetData() {
+        state = normalizeData(clone(DEFAULT_DATA));
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        renderEditors();
+        lockStatus.textContent = "Se restauraron los datos de ejemplo.";
+      }
+
+      function setUnlocked(next) {
+        unlocked = next;
+        editorArea.classList.toggle("hidden", !next);
+        lockBtn.classList.toggle("hidden", !next);
+        pinChangeBox.classList.toggle("hidden", !next);
+        unlockBtn.disabled = next;
+        pinInput.disabled = next;
+        if (!next) {
+          unlockBtn.disabled = false;
+          pinInput.disabled = false;
+          pinInput.value = "";
+          currentPin.value = "";
+          newPin.value = "";
+          newPin2.value = "";
+          lockStatus.textContent = "Editor bloqueado.";
+        }
+      }
+
+      unlockBtn.addEventListener("click", function () {
+        if (pinInput.value === getPin()) {
+          renderEditors();
+          setUnlocked(true);
+          lockStatus.textContent = "Editor habilitado.";
+        } else {
+          lockStatus.textContent = "PIN incorrecto.";
+        }
+      });
+
+      lockBtn.addEventListener("click", function () {
+        setUnlocked(false);
+      });
+
+      document.getElementById("saveAllTop").addEventListener("click", function () {
+        if (!unlocked) {
+          lockStatus.textContent = "Primero ingresar PIN para editar y guardar.";
+          return;
+        }
+        saveData();
+      });
+
+      document.getElementById("resetDataTop").addEventListener("click", function () {
+        if (!unlocked) {
+          lockStatus.textContent = "Primero ingresar PIN.";
+          return;
+        }
+        resetData();
+      });
+
+      document.getElementById("savePinBtn").addEventListener("click", function () {
+        if (!unlocked) {
+          lockStatus.textContent = "Primero ingresar PIN.";
+          return;
+        }
+        const actual = currentPin.value.trim();
+        const nuevo = newPin.value.trim();
+        const repetir = newPin2.value.trim();
+        if (actual !== getPin()) {
+          lockStatus.textContent = "PIN actual incorrecto.";
+          return;
+        }
+        if (!/^[0-9]{4,8}$/.test(nuevo)) {
+          lockStatus.textContent = "El PIN nuevo debe tener 4 a 8 numeros.";
+          return;
+        }
+        if (nuevo !== repetir) {
+          lockStatus.textContent = "Los PIN nuevos no coinciden.";
+          return;
+        }
+        localStorage.setItem(PIN_KEY, nuevo);
+        currentPin.value = "";
+        newPin.value = "";
+        newPin2.value = "";
+        lockStatus.textContent = "PIN actualizado.";
+      });
+
+      tasksTemplateDaySelect.addEventListener("change", function () {
+        if (!unlocked) return;
+        state.taskTemplates = state.taskTemplates || buildDefaultTaskTemplates(state.tasks);
+        state.taskTemplates[selectedTaskDay] = collectTaskItemsFromEditor();
+        selectedTaskDay = tasksTemplateDaySelect.value;
+        renderTasksEditorForSelectedDay();
+        lockStatus.textContent = "Editando plantilla de " + tasksTemplateDaySelect.options[tasksTemplateDaySelect.selectedIndex].text + ". Guardar para aplicar.";
+      });
+
+      document.addEventListener("click", function (e) {
+        const addBtn = e.target.closest("[data-add]");
+        if (addBtn) {
+          if (!unlocked) return;
+          const type = addBtn.getAttribute("data-add");
+          addItem(type);
+          return;
+        }
+        const removeBtn = e.target.closest("[data-remove]");
+        if (removeBtn) {
+          if (!unlocked) return;
+          const item = removeBtn.closest(".editor-item");
+          if (item) item.remove();
+        }
+      });
+
+      function addItem(type) {
+        if (type === "staff") {
+          staffEditor.appendChild(buildStaffEditor({ name: "", role: "", start: "", end: "", status: "ok" }));
+        } else if (type === "tasks") {
+          tasksEditor.appendChild(buildStatusEditor({ title: "", detail: "", status: "warn" }));
+        } else if (type === "orders") {
+          ordersEditor.appendChild(buildStatusEditor({ title: "", detail: "", status: "warn" }));
+        } else if (type === "notices") {
+          noticesEditor.appendChild(buildNoticeEditor({ title: "", detail: "" }));
+        }
+      }
+
+      function renderEditors() {
+        state = loadData();
+        staffEditor.innerHTML = "";
+        ordersEditor.innerHTML = "";
+        noticesEditor.innerHTML = "";
+        state.staff.forEach((item) => staffEditor.appendChild(buildStaffEditor(item)));
+        renderTasksEditorForSelectedDay();
+        state.orders.forEach((item) => ordersEditor.appendChild(buildStatusEditor(item)));
+        state.notices.forEach((item) => noticesEditor.appendChild(buildNoticeEditor(item)));
+      }
+
+      function renderTasksEditorForSelectedDay() {
+        tasksEditor.innerHTML = "";
+        state.taskTemplates = state.taskTemplates || buildDefaultTaskTemplates(state.tasks);
+        const list = Array.isArray(state.taskTemplates[selectedTaskDay]) ? state.taskTemplates[selectedTaskDay] : [];
+        list.forEach((item) => tasksEditor.appendChild(buildStatusEditor(item)));
+      }
+
+      function fillFields(root, data) {
+        root.querySelectorAll("[data-field]").forEach((field) => {
+          const key = field.getAttribute("data-field");
+          field.value = data[key] || "";
+        });
+      }
+
+      function buildStaffEditor(item) {
+        const node = document.getElementById("staffTemplate").content.firstElementChild.cloneNode(true);
+        fillFields(node, item);
+        return node;
+      }
+
+      function buildStatusEditor(item) {
+        const node = document.getElementById("statusItemTemplate").content.firstElementChild.cloneNode(true);
+        fillFields(node, item);
+        return node;
+      }
+
+      function buildNoticeEditor(item) {
+        const node = document.getElementById("noticeTemplate").content.firstElementChild.cloneNode(true);
+        fillFields(node, item);
+        return node;
+      }
+
+      function collectFromEditorList(container) {
+        return Array.from(container.querySelectorAll(".editor-item")).map((row) => {
+          const item = {};
+          row.querySelectorAll("[data-field]").forEach((field) => {
+            item[field.getAttribute("data-field")] = field.value.trim();
+          });
+          return item;
+        }).filter((item) => Object.values(item).some(Boolean));
+      }
+
+      function collectTaskItemsFromEditor() {
+        return collectFromEditorList(tasksEditor).map((x) => ({
+          title: x.title || "",
+          detail: x.detail || "",
+          status: x.status || "warn"
+        }));
+      }
+
+      function collectFromEditors() {
+        return {
+          staff: collectFromEditorList(staffEditor).map((x) => ({
+            name: x.name || "",
+            role: x.role || "",
+            start: x.start || "",
+            end: x.end || "",
+            status: x.status || "ok"
+          })),
+          tasks: collectFromEditorList(tasksEditor).map((x) => ({
+            title: x.title || "",
+            detail: x.detail || "",
+            status: x.status || "warn"
+          })),
+          orders: collectFromEditorList(ordersEditor).map((x) => ({
+            title: x.title || "",
+            detail: x.detail || "",
+            status: x.status || "warn"
+          })),
+          notices: collectFromEditorList(noticesEditor).map((x) => ({
+            title: x.title || "",
+            detail: x.detail || ""
+          }))
+        };
+      }
+
+      if (!localStorage.getItem(STORAGE_KEY)) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(normalizeData(clone(DEFAULT_DATA))));
+      } else {
+        loadData();
+      }
+      lockStatus.textContent = "Editor bloqueado. Ingresar PIN para editar.";
+    }());
+  </script>
+</body>
+</html>
